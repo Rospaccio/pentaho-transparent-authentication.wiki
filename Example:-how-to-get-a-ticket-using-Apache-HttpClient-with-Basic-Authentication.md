@@ -18,7 +18,7 @@ A more secure method, and one that is also enabled by default, is Basic Authenti
 
     Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 
-You can "manually" add the header to an HTTP request or use your HTTP client of choice and refer to its documentation. The following is an example made with the Apache HttpClient and largely based on the official example. This piece of code is inside a Spring MVC web application.
+You can "manually" add the header to an HTTP request or use your HTTP client of choice and refer to its documentation. The following is an example made with the Apache HttpClient and largely based on the official example. This piece of code is inside a Spring MVC web application and uses Jackson to parse JSON.
 
 	private View pentahoAutologin(String targetUrl) throws ClientProtocolException, IOException
 	{
@@ -54,6 +54,8 @@ You can "manually" add the header to an HTTP request or use your HTTP client of 
 		JsonNode node = mapper.readTree(firstLine);
 		String ticketId = node.get("ticketId").asText();
 		
+                // Redirects the user of this application to the Pentaho target URL with
+                // the ticket  
 		RedirectView redirectView = new RedirectView(targetUrl + "&autologin=true&ticket=" + ticketId);
 		return redirectView;
 	}
