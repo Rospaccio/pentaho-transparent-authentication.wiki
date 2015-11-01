@@ -18,4 +18,46 @@ A more secure method, and one that is also enabled by default, is Basic Authenti
 
     Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 
+You can "manually" add the header to an HTTP request or use your HTTP client of choice and refer to its documentation. The following is an example made with the Apache HttpClient and largely based on the official example. This piece of code is inside a Spring MVC web application.
 
+	private View pentahoAutologin(String targetUrl) throws ClientProtocolException, IOException
+	{
+		// Gets a ticket from Pentaho
+
+		// Created a CredentialProvider for Basic authentication
+		CredentialsProvider provider = new BasicCredentialsProvider();
+		UsernamePasswordCredentials credentials = new UsernamePasswordCredentials("admin", "password");
+		// sets AuthScope.ANY, since we don't really care about the realm in this example
+		provider.setCredentials(AuthScope.ANY, credentials);
+		
+		// Creates a target host and an AuthCache instance
+		HttpHost targetHost = new HttpHost("localhost", 8080, "http");
+		AuthCache authCache = new BasicAuthCache();
+		// Generate BASIC scheme object and add it to the local auth cache
+		BasicScheme basicAuth = new BasicScheme();
+		authCache.put(targetHost, basicAuth);
+		
+		// Creates an HttpClientContext to hold authentication data and sets the credential provider
+		HttpClientContext context = HttpClientContext.create();
+		context.setCredentialsProvider(provider);
+		context.setAuthCache(authCache);
+		HttpClient client = HttpClients.custom().setDefaultCredentialsProvider(provider).build();
+		
+		HttpGet get = new HttpGet("/pentaho/Login?generate-ticket=1&app=showcase&username=user0.2");
+		HttpResponse response = client.execute(targetHost, get, context);
+		InputStream responseStream = response.getEntity().getContent();
+		
+		BufferedReader reader = new BufferedReader(new InputStreamReader(responseStream));
+		String firstLine = reader.readLine();
+		
+		ObjectMapper mapper = new ObjectMapper();
+		JsonNode node = mapper.readTree(firstLine);
+		String ticketId = node.get("ticketId").asText();
+		
+		RedirectView redirectView = new RedirectView(targetUrl + "&autologin=true&ticket=" + ticketId);
+		return redirectView;
+	}
+
+
+
+  
