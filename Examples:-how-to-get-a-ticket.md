@@ -1,5 +1,7 @@
 In order to get a ticket from the PentahoTransparentAuthentication plugin, your request must be authenticated (i.e.: it must carry, in some form, the username and the password of an existing Pentaho account). 
 
+## Request parameter authentication
+
 The quickest and easiest way to do that is by employing request parameter authentication.
 
 **[Be careful with this approach, since it introduces some security risks**: you can use it for development, testing and/or quick prototyping, but we strongly discourage you to use it in a production environment].
@@ -14,13 +16,16 @@ This is how a GET request, with the parameters put in query string, could look l
 
     https://<pentaho-base>/pentaho/Login?generate-ticket=1&app=showcase&username=user0.2&userid=admin&password=password"
 
+## Basic Authentication
+
 A more secure method, and one that is also enabled by default, is Basic Authentication. To trigger this kind of authentication, the request must have an header that encodes username and password. Something that looks like this:
 
     Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 
 You can "manually" add the header to an HTTP request or use your HTTP client of choice and refer to its documentation. The following is an example made with the Apache HttpClient and largely based on the official example. This piece of code is inside a Spring MVC web application and uses Jackson to parse JSON.
 
-        /**
+        
+         /**
 	 * Redirects a user to Pentaho using PentahoTransparentAuthentication.
 	 * @param targetUrl A URL that is assumed to be under the target Pentaho context 
 	 * @return A RedirectView to redirect the user to Pentaho
