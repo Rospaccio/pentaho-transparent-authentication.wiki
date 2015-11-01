@@ -5,7 +5,8 @@ The quickest and easiest way to do that is by employing request parameter authen
     provider=jackrabbit
     requestParameterAuthenticationEnabled=true
 
-Once this are done with this, you can authenticate the request by including the aforementioned data as HTTP parameters, either in the query string or in the body. In the second case, the content type shold be set to `application/x-www-form-urlencoded`:
+Once this is done, you can authenticate the request by including the aforementioned data as HTTP parameters, either in the query string or in the body. In the second case, the content type should be set to `application/x-www-form-urlencoded`.
+This is how a GET request, with the parameters put in query string, could look like:
 
     https://<pentaho-base>/pentaho/Login?generate-ticket=1&app=showcase&username=user0.2&userid=admin&password=password"
 
