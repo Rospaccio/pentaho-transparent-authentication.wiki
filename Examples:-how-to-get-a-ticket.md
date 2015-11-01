@@ -18,7 +18,7 @@ This is how a GET request, with the parameters put in query string, could look l
 
 ## Basic Authentication
 
-A more secure method, and one that is also enabled by default, is Basic Authentication. To trigger this kind of authentication, the request must have an header that encodes username and password. Something that looks like this:
+A more secure method, and one that is also enabled by default, is Basic Authentication. To trigger this kind of authentication, the request must have a header that encodes username and password. Something that looks like this:
 
     Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 
