@@ -24,7 +24,7 @@ You can "manually" add the header to an HTTP request or use your HTTP client of 
 	{
 		// Gets a ticket from Pentaho
 
-		// Created a CredentialProvider for Basic authentication
+		// Creates a CredentialProvider for Basic authentication
 		CredentialsProvider provider = new BasicCredentialsProvider();
 		UsernamePasswordCredentials credentials = new UsernamePasswordCredentials("admin", "password");
 		// sets AuthScope.ANY, since we don't really care about the realm in this example
@@ -33,7 +33,7 @@ You can "manually" add the header to an HTTP request or use your HTTP client of 
 		// Creates a target host and an AuthCache instance
 		HttpHost targetHost = new HttpHost("localhost", 8080, "http");
 		AuthCache authCache = new BasicAuthCache();
-		// Generate BASIC scheme object and add it to the local auth cache
+		// Generates BASIC scheme object and adds it to the local auth cache
 		BasicScheme basicAuth = new BasicScheme();
 		authCache.put(targetHost, basicAuth);
 		
