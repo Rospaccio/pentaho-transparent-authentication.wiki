@@ -20,6 +20,13 @@ A more secure method, and one that is also enabled by default, is Basic Authenti
 
 You can "manually" add the header to an HTTP request or use your HTTP client of choice and refer to its documentation. The following is an example made with the Apache HttpClient and largely based on the official example. This piece of code is inside a Spring MVC web application and uses Jackson to parse JSON.
 
+        /**
+	 * Redirects a user to Pentaho using PentahoTransparentAuthentication.
+	 * @param targetUrl A URL that is assumed to be under the target Pentaho context 
+	 * @return A RedirectView to redirect the user to Pentaho
+	 * @throws ClientProtocolException
+	 * @throws IOException
+	 */
 	private View pentahoAutologin(String targetUrl) throws ClientProtocolException, IOException
 	{
 		// Gets a ticket from Pentaho
